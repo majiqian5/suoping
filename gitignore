@@ -1,0 +1,18 @@
+# Theos 编译产物
+.theos/
+packages/
+*.deb
+*.dylib
+*.o
+*.autoreconf
+DerivedData/
+
+# deb 包内随包附带的源码副本（打包时由工程重新生成，不纳入版本管理）
+layout/var/jb/Library/GameMusicBar/
+
+# 系统 / 编辑器垃圾文件
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
