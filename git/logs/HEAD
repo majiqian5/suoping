@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 d10456ee9478174b0e8fce0cebfb9c91f46bfbdb GameMusicBar Dev <dev@localsource.local> 1796081943 +0800	commit (initial): feat: GameMusicBar 首版 — 顶部悬浮音乐/状态卡片，支持外观滑杆与主题色拾取 (rootless)
+d10456ee9478174b0e8fce0cebfb9c91f46bfbdb 0ddf0d3ec904b6037121a039166e18d52b68efdf GameMusicBar Dev <dev@localsource.local> 1796081961 +0800	commit: docs: 补充 Git 克隆/推送/更新工作流说明

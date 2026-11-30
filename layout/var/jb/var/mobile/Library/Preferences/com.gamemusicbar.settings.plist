@@ -1,0 +1,12 @@
+{
+    "cardWidth": 386,
+    "cardHeightRatio": 84,
+    "fontSize": 20,
+    "fontWeight": 66,
+    "opacity": 75,
+    "blur": 0,
+    "cornerRadius": 160,
+    "themeHex": "#1C1C1E",
+    "expanded": false,
+    "colorPickerVisible": false
+}

@@ -1,0 +1,16 @@
+GameMusicBar 编译产物说明
+========================
+
+本目录下的 GameMusicBar.dylib 由 Theos 编译生成，源码位于：
+/var/jb/Library/GameMusicBar/Source/
+
+在装有 Theos 的环境（越狱手机或交叉编译机）进入 Source 目录执行：
+
+    export THEOS=~/theos
+    make package
+
+生成的 packages/GameMusicBar_1.0.0_iphoneos-arm64.deb 内含真实 dylib，
+安装后即自动加载本插件。
+
+当前这个源包内未附带编译后的 arm64 dylib（云端无 iOS 交叉工具链），
+请勿直接把本包当作可用功能包安装；请先在 Theos 环境编译出带 dylib 的 deb。

@@ -1,0 +1,10 @@
+Package: com.gamemusicbar
+Name: GameMusicBar
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: 游戏场景顶部全局悬浮音乐/状态卡片（rootless 源码工程包）。内含 Theos 工程源码与布局，需在 Theos 环境 make package 编译出带 dylib 的功能包。
+Maintainer: GameMusicBar
+Author: GameMusicBar
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
+License: MIT
