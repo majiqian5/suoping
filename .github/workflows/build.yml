@@ -8,6 +8,7 @@ on:
 
 jobs:
   build:
+    # rootless 新 ABI 的链接器 ld64 仅 macOS/Xcode 提供，必须用 macOS runner
     runs-on: macos-latest
     steps:
       - name: Checkout tweak source

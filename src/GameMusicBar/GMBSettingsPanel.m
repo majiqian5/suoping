@@ -13,6 +13,9 @@
 @property (nonatomic, strong) NSMutableArray<UISlider *> *sliders;
 @property (nonatomic, strong) NSMutableArray<UILabel *> *valueLabels;
 @property (nonatomic, assign) BOOL showing;
+- (void)sliderChanged:(UISlider *)slider;
+- (void)reloadValues;
+- (NSString *)formatNumber:(CGFloat)v;
 @end
 
 @implementation GMBSettingsPanel

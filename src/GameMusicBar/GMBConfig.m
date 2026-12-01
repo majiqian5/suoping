@@ -9,6 +9,8 @@ static NSString *const kGMBDefaultsDomain = @"com.gamemusicbar.settings";
 
 @interface GMBConfig ()
 @property (nonatomic, strong) NSUserDefaults *defaults;
++ (UIColor *)colorFromHex:(NSString *)hex;
++ (NSString *)hexFromColor:(UIColor *)color;
 @end
 
 @implementation GMBConfig

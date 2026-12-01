@@ -10,6 +10,10 @@
 @property (nonatomic, strong) UIView *panelView;
 @property (nonatomic, strong) UIView *hueStrip;
 @property (nonatomic, strong) NSMutableArray<UIButton *> *presetButtons;
+- (void)applyHueGradient;
+- (void)stripTapped:(UITapGestureRecognizer *)tap;
+- (void)presetTapped:(UIButton *)b;
+- (void)applyColor:(UIColor *)color;
 @end
 
 @implementation GMBColorPicker
@@ -139,7 +143,10 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     _panelView.frame = self.bounds;
-    [_hueStrip.layer.sublayers.firstObject setFrame:_hueStrip.bounds];
+    CALayer *gradient = _hueStrip.layer.sublayers.firstObject;
+    if (gradient) {
+        gradient.frame = _hueStrip.bounds;
+    }
 }
 
 @end

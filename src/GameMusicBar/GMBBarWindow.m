@@ -28,6 +28,15 @@
 @property (nonatomic, strong) UIButton *settingsButton;
 @property (nonatomic, strong) UIButton *colorButton;
 @property (nonatomic, strong) NSTimer *tickTimer;
+
+- (UIButton *)makeControlButtonWithSymbol:(NSString *)symbol;
+- (void)handleCardTap;
+- (void)handlePrev;
+- (void)handleNext;
+- (void)handlePlayPause;
+- (void)toggleColorPicker;
+- (void)handleThemeChange:(NSNotification *)note;
+- (void)tick;
 @end
 
 @implementation GMBBarWindow
@@ -159,8 +168,11 @@
     CGFloat width = MAX(cfg.cardWidth, 220);
     CGFloat top = [self safeTopInset] + 8;
 
-    self.frame = CGRectMake(0, 0, self.bounds.size.width ?: [UIScreen mainScreen].bounds.size.width,
-                            [UIScreen mainScreen].bounds.size.height);
+    CGFloat screenW = [UIScreen mainScreen].bounds.size.width;
+    CGFloat screenH = [UIScreen mainScreen].bounds.size.height;
+    CGFloat frameW = self.bounds.size.width;
+    if (frameW <= 0) frameW = screenW;
+    self.frame = CGRectMake(0, 0, frameW, screenH);
     _cardView.frame = CGRectMake((self.bounds.size.width - width) / 2.0, top, width, [self cardHeight]);
     _blurView.frame = _cardView.bounds;
 
@@ -203,9 +215,17 @@
 }
 
 - (CGFloat)safeTopInset {
-    if (@available(iOS 11.0, *)) {
-        UIWindow *key = [UIApplication sharedApplication].keyWindow;
-        return key.safeAreaInsets.top ?: 20;
+    UIWindow *key = nil;
+    for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
+        if (![scene isKindOfClass:[UIWindowScene class]]) { continue; }
+        UIWindowScene *windowScene = (UIWindowScene *)scene;
+        for (UIWindow *w in windowScene.windows) {
+            if (w.isKeyWindow) { key = w; break; }
+        }
+        if (key) break;
+    }
+    if (key) {
+        return key.safeAreaInsets.top;
     }
     return 20;
 }
