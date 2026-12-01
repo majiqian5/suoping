@@ -1,0 +1,48 @@
+name: Build rootless deb
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  THEOS: /opt/theos
+  SDK_NAME: iPhoneOS15.6.sdk
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make clang lld perl tar xz-utils fakeroot dpkg-dev git
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+
+      - name: Download iOS SDK
+        run: |
+          mkdir -p "$THEOS/sdks"
+          cd "$THEOS/sdks"
+          wget -q "https://github.com/theos/sdks/releases/download/15.6/${SDK_NAME}.tar.xz"
+          tar -xf "${SDK_NAME}.tar.xz"
+          rm -f "${SDK_NAME}.tar.xz"
+          ls -la "$THEOS/sdks"
+
+      - name: Build package
+        run: |
+          export THEOS=/opt/theos
+          make package
+
+      - name: Upload deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameMusicBar-deb
+          path: packages/*.deb
+          retention-days: 14
