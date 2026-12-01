@@ -8,7 +8,8 @@ on:
 
 env:
   THEOS: /opt/theos
-  SDK_NAME: iPhoneOS15.6.sdk
+  SDK_NAME: iPhoneOS16.5.sdk
+  SDK_RELEASE: master-146e41f
 
 jobs:
   build:
@@ -30,7 +31,8 @@ jobs:
         run: |
           mkdir -p "$THEOS/sdks"
           cd "$THEOS/sdks"
-          wget -q "https://github.com/theos/sdks/releases/download/15.6/${SDK_NAME}.tar.xz"
+          wget -q --show-progress \
+            "https://github.com/theos/sdks/releases/download/${SDK_RELEASE}/${SDK_NAME}.tar.xz"
           tar -xf "${SDK_NAME}.tar.xz"
           rm -f "${SDK_NAME}.tar.xz"
           ls -la "$THEOS/sdks"
