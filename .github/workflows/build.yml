@@ -6,41 +6,36 @@ on:
   pull_request:
   workflow_dispatch:
 
-env:
-  THEOS: /opt/theos
-  SDK_NAME: iPhoneOS16.5.sdk
-  SDK_RELEASE: master-146e41f
-
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
-      - name: Checkout
+      - name: Checkout tweak source
         uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y make clang lld perl tar xz-utils fakeroot dpkg-dev git
+      - name: Checkout theos/theos
+        uses: actions/checkout@v4
+        with:
+          repository: theos/theos
+          ref: master
+          submodules: recursive
+          path: theos
 
-      - name: Install Theos
-        run: |
-          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+      - name: Checkout theos/sdks (iPhoneOS16.5.sdk)
+        uses: actions/checkout@v4
+        with:
+          repository: theos/sdks
+          sparse-checkout: iPhoneOS16.5.sdk
+          path: theos/sdks
 
-      - name: Download iOS SDK
+      - name: Install brew dependencies
         run: |
-          mkdir -p "$THEOS/sdks"
-          cd "$THEOS/sdks"
-          wget -q --show-progress \
-            "https://github.com/theos/sdks/releases/download/${SDK_RELEASE}/${SDK_NAME}.tar.xz"
-          tar -xf "${SDK_NAME}.tar.xz"
-          rm -f "${SDK_NAME}.tar.xz"
-          ls -la "$THEOS/sdks"
+          brew install make xz ldid
 
       - name: Build package
         run: |
-          export THEOS=/opt/theos
-          make package
+          export THEOS=$PWD/theos
+          gmake clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
 
       - name: Upload deb artifact
         uses: actions/upload-artifact@v4
